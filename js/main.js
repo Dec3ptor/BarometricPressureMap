@@ -10,13 +10,17 @@ const routes = {
   '': () => import('./views/home.js'),
   place: () => import('./views/location.js'),
   world: () => import('./views/world.js'),
-  learn: () => import('./views/learn.js'),
   report: () => import('./views/report.js'),
 };
 
 const main = $('#main');
 let cleanup = null;
 let renderToken = 0;
+
+// index.html carries a plain-HTML introduction so the home page has readable
+// content without JavaScript. The home view shows a copy of it.
+const homeIntro = document.getElementById('home-static');
+homeIntro?.remove();
 
 function parseHash() {
   const h = location.hash.replace(/^#\/?/, '');
@@ -25,9 +29,20 @@ function parseHash() {
 }
 
 async function render({ keepScroll = false } = {}) {
-  const { path, params } = parseHash();
+  let { path, params } = parseHash();
+  // The guide moved to its own pages.
+  if (path === 'learn') { location.replace(new URL('guide/', location.href.split('#')[0]).href); return; }
+  // Links from the guide pages open the search over the home page.
+  if (path === 'search') { history.replaceState(null, '', '#/'); path = ''; setTimeout(() => openSearch(), 0); }
   const loader = routes[path] || routes[''];
   const token = ++renderToken;
+  // Side-rail ads appear only once a view has put its content on screen.
+  delete document.body.dataset.ready;
+  const ready = () => {
+    if (token !== renderToken) return;
+    document.body.dataset.ready = '1';
+    fillAds(document);
+  };
   const navKey = path === 'place' ? '' : (routes[path] ? path : '');
   $$('[data-nav]').forEach((a) => a.classList.toggle('active', (a.dataset.nav === 'home' ? '' : a.dataset.nav) === navKey && path !== 'place'));
   // Unknown or retired routes (such as the old full map) fall back to home.
@@ -40,7 +55,7 @@ async function render({ keepScroll = false } = {}) {
     if (typeof cleanup === 'function') { try { cleanup(); } catch { /* ignore */ } }
     cleanup = null;
     main.innerHTML = '';
-    cleanup = await mod.render(main, params, { isActive: () => token === renderToken });
+    cleanup = await mod.render(main, params, { isActive: () => token === renderToken, ready, intro: homeIntro });
     if (keepScroll) window.scrollTo(0, scrollY); else window.scrollTo(0, 0);
     fillAds(document);
   } catch (err) {

@@ -1,0 +1,74 @@
+<!-- {
+  "slug": "guide/air-density-and-density-altitude",
+  "title": "Air density, density altitude and boiling point",
+  "short": "Air density & altitude",
+  "h1": "Air density, density altitude and boiling point",
+  "lead": "How pressure, temperature and humidity set the density of the air, and what that means for aircraft, engines, wind turbines, cooking and breathing.",
+  "description": "How air density is calculated from pressure, temperature and humidity, what density altitude and pressure altitude mean, and how pressure sets the boiling point of water and oxygen levels.",
+  "updated": "2026-11-15",
+  "order": 5
+} -->
+<h2 id="what-sets">What sets air density</h2>
+<p>Air density is the mass of air in a cubic metre. It follows from the ideal gas law, ρ = p / (R · T):</p>
+<ul>
+  <li><strong>Higher pressure</strong> packs more air into the same space, so density rises.</li>
+  <li><strong>Higher temperature</strong> spreads the air out, so density falls.</li>
+  <li><strong>More humidity</strong> lowers density slightly. A water molecule (molar mass 18 g/mol) is lighter than the average air molecule (about 29 g/mol), so moist air is lighter than dry air at the same pressure and temperature.</li>
+</ul>
+<p>BaroCast treats the air as a mix of dry air and water vapour, each with its own partial pressure:</p>
+<p class="formula">ρ = (p − e) / (R<sub>d</sub> · T) + e / (R<sub>v</sub> · T)</p>
+<p>Here p is the station pressure, e the vapour pressure (found from the dew point), T the temperature in kelvin, R<sub>d</sub> = 287.06 J/(kg·K) for dry air and R<sub>v</sub> = 461.5 J/(kg·K) for water vapour.</p>
+
+<h2 id="examples">Examples</h2>
+<table class="ref-table">
+  <thead><tr><th>Conditions</th><th>Density</th><th>Of standard</th><th>Density altitude</th></tr></thead>
+  <tbody>
+    <tr><td>Standard atmosphere: 1013.25 hPa, 15 °C</td><td class="num">1.225 kg/m³</td><td class="num">100%</td><td class="num">0 m</td></tr>
+    <tr><td>Cold day on the coast: 1030 hPa, −10 °C, dew point −14 °C</td><td class="num">1.362 kg/m³</td><td class="num">111%</td><td class="num">−1,122 m (−3,681 ft)</td></tr>
+    <tr><td>Hot, humid coast: 1010 hPa, 33 °C, dew point 26 °C</td><td class="num">1.135 kg/m³</td><td class="num">93%</td><td class="num">790 m (2,592 ft)</td></tr>
+    <tr><td>Winter at 1,600 m: 835 hPa, −5 °C, dew point −15 °C</td><td class="num">1.084 kg/m³</td><td class="num">88%</td><td class="num">1,257 m (4,124 ft)</td></tr>
+    <tr><td>Summer at 1,600 m: 835 hPa, 32 °C, dew point 5 °C</td><td class="num">0.949 kg/m³</td><td class="num">78%</td><td class="num">2,576 m (8,451 ft)</td></tr>
+  </tbody>
+</table>
+<p>The same town at 1,600 m (about Denver's height) has air that behaves like 1,257 m in winter and 2,576 m in summer: a difference of more than 1,300 m caused by temperature alone.</p>
+
+<h2 id="density-altitude">Density altitude</h2>
+<p><strong>Density altitude</strong> is the height in the standard atmosphere that has the same air density as the air where you are. It is the height the air "feels like" to a wing, propeller or engine. On a hot day at an inland airfield it can be thousands of feet above the field's real elevation.</p>
+<ul>
+  <li><strong>Aircraft</strong> need a longer take-off run and climb more slowly as density altitude rises. Wings and propellers produce less lift and thrust in thinner air, and engines that aren't turbocharged lose power, roughly 3% for every 1,000 ft of density altitude.</li>
+  <li><strong>Drones and helicopters</strong> need more rotor speed to hover, which shortens flight time and reduces the payload they can carry.</li>
+  <li><strong>Wind turbines</strong> produce power in proportion to air density at a given wind speed. In the table above, the cold coastal air is 20% denser than the hot, humid air, so a turbine produces about 20% more at the same wind speed.</li>
+  <li><strong>Balls and projectiles</strong> meet less drag in thin air and carry further, which is why long hits are more common at high-altitude sports grounds.</li>
+</ul>
+<p>A quick rule for pilots: density altitude ≈ pressure altitude + 120 ft for every °C the air is warmer than the standard temperature at that height. For the summer example: pressure altitude 5,256 ft, standard temperature there about 4.6 °C, actual 32 °C, so 27.4 × 120 ≈ 3,300 ft is added, giving about 8,550 ft, close to the 8,451 ft from the full calculation.</p>
+
+<!--ad-->
+
+<h2 id="pressure-altitude">Pressure altitude</h2>
+<p><strong>Pressure altitude</strong> is the height in the standard atmosphere where the pressure equals your station pressure. It is what an altimeter reads when set to 1013.25 hPa (29.92 inHg), and it is the starting point for density altitude and aircraft performance tables.</p>
+<p class="formula">h = 44,331 m × (1 − (p / 1013.25)<sup>0.1903</sup>)</p>
+<p>A station pressure of 835 hPa gives a pressure altitude of 1,602 m (5,256 ft).</p>
+
+<h2 id="boiling">Boiling point of water</h2>
+<p>Water boils when its vapour pressure equals the surrounding air pressure, so it boils at a lower temperature where the pressure is lower. BaroCast uses the Antoine equation for water:</p>
+<table class="ref-table">
+  <thead><tr><th>Station pressure</th><th>Typical height</th><th>Water boils at</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1013 hPa</td><td class="num">sea level</td><td class="num">100.0 °C</td></tr>
+    <tr><td class="num">900 hPa</td><td class="num">990 m</td><td class="num">96.7 °C</td></tr>
+    <tr><td class="num">800 hPa</td><td class="num">1,950 m</td><td class="num">93.5 °C</td></tr>
+    <tr><td class="num">700 hPa</td><td class="num">3,010 m</td><td class="num">90.0 °C</td></tr>
+    <tr><td class="num">600 hPa</td><td class="num">4,210 m</td><td class="num">86.0 °C</td></tr>
+    <tr><td class="num">500 hPa</td><td class="num">5,570 m</td><td class="num">81.4 °C</td></tr>
+    <tr><td class="num">314 hPa</td><td class="num">8,849 m (Everest)</td><td class="num">70.2 °C</td></tr>
+  </tbody>
+</table>
+<p>That is about 1 °C lower for every 300 m of height. Food that is boiled takes longer to cook at altitude, and a pressure cooker, which raises the boiling point to around 120 °C, makes up the difference. For making water safe to drink, the US Centers for Disease Control and Prevention advise a rolling boil for one minute, or three minutes above 2,000 m (6,500 ft).</p>
+<p>The weather matters much less than height: a 30 hPa swing between a deep low and a strong high shifts the boiling point by only about 0.8 °C.</p>
+
+<h2 id="oxygen">Oxygen</h2>
+<p>The air is 20.95% oxygen at every height in the lower atmosphere. What changes is the pressure, and with it the amount of oxygen in each breath. At sea level the oxygen partial pressure is about 212 hPa; at 5,500 m it is about half that. BaroCast shows the oxygen partial pressure as a percentage of the standard sea-level value.</p>
+<p>Most people notice the effects of altitude above about 2,500 m. Weather changes are small by comparison: the difference between 980 and 1040 hPa is about 6%.</p>
+
+<h2 id="on-barocast">On BaroCast</h2>
+<p>The Air and altitude card on each place page shows the air density and its percentage of standard, density altitude, pressure altitude, the boiling point of water and the oxygen level. All are calculated from the model's station pressure, temperature and dew point at that point, so they apply at the model's ground height.</p>

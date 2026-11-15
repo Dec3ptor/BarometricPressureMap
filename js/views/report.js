@@ -6,7 +6,6 @@ import { settings, getLastPlace } from '../store.js';
 import { buildReport, dailyBreakdown, zonedToEpoch, sourceText, DISCLAIMER } from '../report-data.js';
 import { formatters, chartImages, hourlyColumns, summaryRows, highlights, dailyColumns, toCSV, toPDF } from '../report-export.js';
 import { esc, icon, toast, dayKey, slug } from '../ui.js';
-import { adSlot } from '../ads.js';
 
 const STORE = 'bpm:report';
 const MAX_DAYS = 31;
@@ -102,8 +101,7 @@ export async function render(main, params) {
         </div>
       </section>
     </div>
-    ${adSlot('banner', 'report-ad')}
-    <footer class="footer">Data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · <a href="privacy.html">Privacy</a></footer>
+    <footer class="footer">Data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · <a href="guide/">Guide</a> · <a href="about/">About</a> · <a href="privacy.html">Privacy</a></footer>
   </div>`;
 
   const $ = (s) => main.querySelector(s);

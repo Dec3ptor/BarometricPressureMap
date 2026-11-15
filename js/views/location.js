@@ -27,7 +27,7 @@ const OVERLAYS = {
   pp: 'Rain chance',
 };
 
-export async function render(main, params, { isActive }) {
+export async function render(main, params, { isActive, ready }) {
   const lat = Number(params.lat), lon = Number(params.lon);
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
     main.innerHTML = `<div class="page"><div class="card error-card"><h2>Unknown place</h2><p>That link doesn't contain valid coordinates.</p><button class="btn btn-primary" data-action="search">Search for a place</button></div></div>`;
@@ -67,6 +67,7 @@ export async function render(main, params, { isActive }) {
 
   const view = buildView(main, place, data, cleanups);
   cleanups.push(view);
+  ready?.();
   return () => cleanups.forEach((fn) => { try { typeof fn === 'function' ? fn() : fn?.destroy?.(); } catch { /* ignore */ } });
 }
 
@@ -305,7 +306,7 @@ function buildView(main, place, data, cleanups) {
     ${adSlot('multiplex', 'mx-ad dash-mx')}
     </div>
 
-    <footer class="footer">Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (national weather service models), updated hourly. Times shown in ${esc(tz)}. · <a href="privacy.html">Privacy</a></footer>
+    <footer class="footer">Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (national weather service models), updated hourly. Times shown in ${esc(tz)}. · <a href="guide/">Guide</a> · <a href="about/">About</a> · <a href="privacy.html">Privacy</a></footer>
   </div>`;
 
   animateGauge(main);

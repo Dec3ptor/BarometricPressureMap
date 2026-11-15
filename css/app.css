@@ -318,7 +318,8 @@ main { outline: none; container: main / inline-size; }
 /* ---------- Ad spaces ---------- */
 /* Fixed sizes so ads never push content around when they load. */
 .ad { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; }
-.ad-label { font-size: 0.64rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ad-label { font-size: 0.64rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); visibility: hidden; }
+.ad:has(ins.adsbygoogle[data-ad-status="filled"]) .ad-label, .ad:has(.ad-ph) .ad-label { visibility: visible; }
 .ad-body { display: grid; place-items: center; width: 100%; overflow: hidden; border-radius: 10px; }
 .ad:not([data-filled]) .ad-body {
   border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent);
@@ -780,6 +781,50 @@ select.input { padding-right: 30px; }
 
 .footer { color: var(--muted); font-size: 0.82rem; text-align: center; padding: 28px 16px 36px; border-top: 1px solid var(--border); margin-top: 24px; }
 .footer a { color: var(--text-2); }
+.footer p { margin: 8px 0 0; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-weight: 600; }
+
+/* ---------- Static guide pages ---------- */
+a.icon-btn:hover { text-decoration: none; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 0.84rem; color: var(--muted); margin: 0 0 10px; }
+.crumbs a { color: var(--text-2); }
+.page-head .page-date { margin: 6px 0 0; }
+.toc-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0 10px 6px; }
+.prose h2[id], .prose h3[id] { scroll-margin-top: calc(var(--topbar-h) + 16px); }
+.prose ol { padding-left: 1.4em; }
+.prose code { font-size: 0.88em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+.prose .formula { font-variant-numeric: tabular-nums; background: var(--surface-2); border-radius: 10px; padding: 10px 14px; color: var(--text); overflow-x: auto; }
+.table-wrap { overflow-x: auto; margin: 10px 0 6px; }
+.table-wrap .ref-table { margin: 0; min-width: 100%; }
+@media (min-width: 600px) { .prose .ref-table td.num { white-space: nowrap; } }
+@media (max-width: 480px) {
+  .prose .ref-table { font-size: 0.84rem; }
+  .prose .ref-table th, .prose .ref-table td { padding: 7px 6px; }
+  .prose .ref-table th { font-size: 0.68rem; letter-spacing: 0.03em; }
+}
+.guide-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin: 12px 0 8px; }
+.guide-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); }
+.guide-card:hover { text-decoration: none; border-color: var(--accent); }
+.guide-card span { color: var(--text-2); font-size: 0.88rem; line-height: 1.45; }
+.guide-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 36px 0 8px; }
+.guide-pager a { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-weight: 600; font-size: 0.92rem; }
+.guide-pager a:hover { text-decoration: none; border-color: var(--accent); }
+.guide-pager a.next { text-align: right; grid-column: 2; }
+.guide-pager small { color: var(--muted); font-weight: 500; font-size: 0.76rem; }
+.rail-guides { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+.rail-guides li { border-top: 1px solid var(--border); }
+.rail-guides li:first-child { border-top: 0; }
+.rail-guides a { display: block; padding: 7px 0; color: var(--text-2); }
+.rail-guides a[aria-current] { color: var(--text); font-weight: 700; }
+.glossary { margin: 8px 0 0; }
+.glossary dt { font-weight: 700; color: var(--text); margin-top: 14px; }
+.glossary dd { margin: 3px 0 0; color: var(--text-2); }
+
+/* Home: the crawlable introduction that index.html carries */
+.js main > #home-static { display: none; }
+.site-intro { margin-top: 32px; }
+.site-intro .prose { max-width: 80ch; }
+.site-intro h2:first-child { margin-top: 0; }
 
 /* ---------- Install banner ---------- */
 .install-card { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -822,13 +867,13 @@ select.input { padding-right: 30px; }
 /* Side rails beside the page on large screens */
 .ad-side { display: none; }
 @media (min-width: 1280px) and (min-height: 720px) {
-  body.ads-on .ad-side-right {
+  body.ads-on[data-ready] .ad-side-right {
     display: block; position: fixed; z-index: 5; top: calc(var(--topbar-h) + 24px); right: 16px; width: 160px;
   }
   body.ads-on main { padding-right: 192px; }
 }
 @media (min-width: 1600px) and (min-height: 720px) {
-  body.ads-on .ad-side-left {
+  body.ads-on[data-ready] .ad-side-left {
     display: block; position: fixed; z-index: 5; top: calc(var(--topbar-h) + 24px); left: 16px; width: 160px;
   }
   body.ads-on main { padding-left: 192px; }

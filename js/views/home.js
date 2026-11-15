@@ -19,7 +19,7 @@ const STARTERS = [
   { name: 'Reykjavík', region: 'Iceland', lat: 64.147, lon: -21.943 },
 ];
 
-export async function render(main) {
+export async function render(main, params, { ready, intro } = {}) {
   const favs = getFavorites();
   const last = getLastPlace();
   const recents = getRecents().filter((r) => !favs.some((f) => placeKey(f) === placeKey(r))).slice(0, 4);
@@ -71,17 +71,19 @@ export async function render(main) {
     <div class="quick-links">
       <a class="quick-link" href="#/world"><span class="ql-icon">${icon.globe}</span><span><strong>World rankings</strong><span>Highest, lowest and fastest-changing pressure today</span></span></a>
       <a class="quick-link" href="#/report"><span class="ql-icon">${icon.doc}</span><span><strong>Conditions reports</strong><span>PDF or CSV for any place, day or time window</span></span></a>
-      <a class="quick-link" href="#/learn"><span class="ql-icon">${icon.book}</span><span><strong>Understanding pressure</strong><span>What the numbers mean, plus a unit converter</span></span></a>
+      <a class="quick-link" href="guide/"><span class="ql-icon">${icon.book}</span><span><strong>Barometric pressure guide</strong><span>What the readings mean, with worked examples and a unit converter</span></span></a>
     </div>
     ${adSlot('box', 'home-adbox')}
     </section>
     </div>
 
+    <div id="intro-slot"></div>
+
     ${adSlot('multiplex', 'mx-ad')}
 
     <div id="install-slot"></div>
 
-    <footer class="footer">${ADS.mode === 'adsense' ? 'Free to use, supported by ads.' : 'Free to use, with no tracking.'} Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. · <a href="privacy.html">Privacy</a></footer>
+    <footer class="footer">${ADS.mode === 'adsense' ? 'Free to use, supported by ads.' : 'Free to use, with no tracking.'} Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. · <a href="guide/">Guide</a> · <a href="about/">About</a> · <a href="privacy.html">Privacy</a></footer>
   </div>`;
 
   const showInstall = () => {
@@ -93,6 +95,10 @@ export async function render(main) {
   };
   showInstall();
   window.addEventListener('installavailable', showInstall, { once: true });
+
+  if (intro) main.querySelector('#intro-slot').replaceWith(intro.cloneNode(true));
+  // The home page always has text content, so ads can load straight away.
+  ready?.();
 
   const cleanups = [];
   initMapPreview(main, last, favs, cleanups);

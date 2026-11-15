@@ -1,0 +1,79 @@
+<!-- {
+  "slug": "guide/humidity-and-dew-point",
+  "title": "Humidity, dew point and cloud base",
+  "short": "Humidity & dew point",
+  "h1": "Humidity, dew point and cloud base",
+  "lead": "Relative humidity, dew point, vapour pressure and mixing ratio, and what they tell you about comfort, fog, frost and cloud.",
+  "description": "Relative humidity vs dew point explained, with vapour pressure, absolute humidity and mixing ratio, a dew point comfort guide, and how to predict fog, frost and cloud base.",
+  "updated": "2026-11-15",
+  "order": 6
+} -->
+<h2 id="vapour">Water vapour in the air</h2>
+<p>Air always contains some water vapour, which contributes its own share of the total pressure, the <strong>vapour pressure</strong>. There is a limit to how much vapour air can hold before it condenses, the <strong>saturation vapour pressure</strong>, and that limit rises steeply with temperature, roughly doubling for every 10–11 °C:</p>
+<table class="ref-table">
+  <thead><tr><th>Temperature</th><th>Saturation vapour pressure</th></tr></thead>
+  <tbody>
+    <tr><td class="num">−10 °C</td><td class="num">2.9 hPa</td></tr>
+    <tr><td class="num">0 °C</td><td class="num">6.1 hPa</td></tr>
+    <tr><td class="num">10 °C</td><td class="num">12.3 hPa</td></tr>
+    <tr><td class="num">20 °C</td><td class="num">23.4 hPa</td></tr>
+    <tr><td class="num">30 °C</td><td class="num">42.5 hPa</td></tr>
+    <tr><td class="num">40 °C</td><td class="num">73.9 hPa</td></tr>
+  </tbody>
+</table>
+<p class="muted small">Calculated with Bolton's (1980) formula: e<sub>s</sub> = 6.112 · exp(17.67 · T / (T + 243.5)) hPa, with T in °C.</p>
+
+<h2 id="relative">Relative humidity</h2>
+<p><strong>Relative humidity</strong> is the vapour pressure as a percentage of the saturation vapour pressure at the current temperature. Because the saturation value depends so strongly on temperature, relative humidity changes through the day even when the amount of moisture stays the same. For air with a dew point of 10 °C:</p>
+<table class="ref-table">
+  <thead><tr><th>Air temperature</th><th>Relative humidity</th></tr></thead>
+  <tbody>
+    <tr><td class="num">10 °C</td><td class="num">100%</td></tr>
+    <tr><td class="num">15 °C</td><td class="num">72%</td></tr>
+    <tr><td class="num">20 °C</td><td class="num">53%</td></tr>
+    <tr><td class="num">25 °C</td><td class="num">39%</td></tr>
+    <tr><td class="num">30 °C</td><td class="num">29%</td></tr>
+  </tbody>
+</table>
+<p>That is why relative humidity is usually highest around dawn and lowest in mid-afternoon, and why cold winter air brought indoors and heated feels so dry.</p>
+
+<h2 id="dew-point">Dew point</h2>
+<p>The <strong>dew point</strong> is the temperature to which air would have to cool, at constant pressure, to become saturated. It depends only on the amount of moisture, so it is a better guide than relative humidity to how humid the air feels. It changes when a different air mass arrives, not with the time of day.</p>
+<p>A rough guide that many forecasters use:</p>
+<table class="ref-table">
+  <thead><tr><th>Dew point</th><th>How it feels</th></tr></thead>
+  <tbody>
+    <tr><td class="num">below 10 °C</td><td>Dry; skin and lips can feel parched when it is below 0 °C</td></tr>
+    <tr><td class="num">10 – 15 °C</td><td>Comfortable</td></tr>
+    <tr><td class="num">16 – 18 °C</td><td>Noticeably humid</td></tr>
+    <tr><td class="num">19 – 21 °C</td><td>Muggy; sweat evaporates slowly</td></tr>
+    <tr><td class="num">22 – 24 °C</td><td>Oppressive</td></tr>
+    <tr><td class="num">above 24 °C</td><td>Very oppressive; heat stress more likely</td></tr>
+  </tbody>
+</table>
+<p>Below 0 °C, moisture deposits as frost rather than dew, and the equivalent value is called the <strong>frost point</strong>.</p>
+
+<!--ad-->
+
+<h2 id="other-measures">Other measures of moisture</h2>
+<ul>
+  <li><strong>Vapour pressure</strong> (hPa): the partial pressure of water vapour. It is the saturation vapour pressure at the dew point.</li>
+  <li><strong>Absolute humidity</strong> (g/m³): grams of water vapour in a cubic metre of air, 216.7 · e / T with e in hPa and T in kelvin.</li>
+  <li><strong>Mixing ratio</strong> (g/kg): grams of water vapour per kilogram of dry air, 622 · e / (p − e). It stays the same as air rises or sinks, until cloud forms, which is why it is used on the thermodynamic diagrams forecasters use to analyse weather balloon soundings.</li>
+</ul>
+<p>As an example, the hot, humid air of a tropical coast at 33 °C with a dew point of 26 °C holds about 24 g of water per cubic metre (21 g/kg). Winter air at −5 °C with a dew point of −15 °C holds about 1.5 g/m³.</p>
+
+<h2 id="fog-frost">Fog, dew and frost</h2>
+<p>Fog, dew and frost form when air near the ground cools to its dew point. The gap between temperature and dew point, the <strong>dew-point spread</strong>, is the thing to watch:</p>
+<ul>
+  <li>On a clear, calm evening with a spread of under about 3 °C, radiation fog or heavy dew is likely by morning. If the dew point is below 0 °C, expect frost instead.</li>
+  <li>Once air reaches its dew point, condensation releases heat and slows further cooling, so the overnight low often ends up near the evening dew point. This makes the dew point a useful first guess for the minimum temperature on clear, calm nights.</li>
+  <li>Advection fog forms when moist air moves over a colder surface, such as a cold sea current. It can form in wind and persist all day.</li>
+</ul>
+
+<h2 id="cloud-base">Estimating cloud base</h2>
+<p>When the sun heats the ground and air rises in thermals, the rising air cools by about 10 °C per kilometre, while its dew point falls by only about 2 °C per kilometre. The two meet, and cumulus cloud forms, at roughly <strong>125 m above the ground for every 1 °C of dew-point spread</strong> (about 400 ft per °C). This is Espy's rule.</p>
+<p>For example, with a temperature of 24 °C and a dew point of 12 °C, cumulus bases would be about 12 × 125 = 1,500 m above the ground. The rule works best on sunny afternoons when the lower air is well mixed. It doesn't apply to layer cloud, fog or the cloud on fronts.</p>
+
+<h2 id="on-barocast">On BaroCast</h2>
+<p>The Moisture card on each place page shows the relative humidity, vapour pressure, absolute humidity, mixing ratio, dew-point spread and an estimated cumulus cloud base, all from the model's temperature, dew point and pressure.</p>

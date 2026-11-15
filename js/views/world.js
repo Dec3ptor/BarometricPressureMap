@@ -9,7 +9,7 @@ import { addBaseLayers, pressureColor } from '../pressure-layer.js';
 import { loadWorld } from '../world-data.js';
 import { adSlot } from '../ads.js';
 
-export async function render(main, params, { isActive }) {
+export async function render(main, params, { isActive, ready }) {
   main.innerHTML = `<div class="page page-wide">
     <div class="page-head">
       <h1>World pressure rankings</h1>
@@ -19,7 +19,7 @@ export async function render(main, params, { isActive }) {
       <section class="card w-map"><div class="world-map" id="wmap"></div>
         <div class="chart-caption" id="wmeta"><span class="spinner"></span> Loading live data…</div>
       </section>
-      ${adSlot('banner', 'w-ad')}
+      <div class="w-ad-slot" hidden></div>
       <section class="w-leaders" aria-label="Leaderboards">
         <h2 class="section-title w-leaders-title">Leaderboards</h2>
         <div class="leader-grid" id="leaders">${Array.from({ length: 6 }, () => '<div class="card"><div class="skeleton" style="height:260px"></div></div>').join('')}</div>
@@ -33,8 +33,8 @@ export async function render(main, params, { isActive }) {
         <div class="tall-scroll"><table class="data-table" id="wtable"></table></div>
       </section>
     </div>
-    ${adSlot('multiplex', 'mx-ad')}
-    <footer class="footer">Rankings are recalculated in your browser from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> model data and cached for 45 minutes. · <a href="privacy.html">Privacy</a></footer>
+    <div class="w-mx-slot"></div>
+    <footer class="footer">Rankings are recalculated in your browser from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> model data and cached for 45 minutes. · <a href="guide/">Guide</a> · <a href="about/">About</a> · <a href="privacy.html">Privacy</a></footer>
   </div>`;
 
   // Map
@@ -57,6 +57,9 @@ export async function render(main, params, { isActive }) {
 
   const unit = settings.pressureUnit;
   const U = PRESSURE_UNITS[unit];
+  main.querySelector('.w-ad-slot').outerHTML = adSlot('banner', 'w-ad');
+  main.querySelector('.w-mx-slot').outerHTML = adSlot('multiplex', 'mx-ad');
+  ready?.();
   main.querySelector('#wmeta').innerHTML = `<span>Updated ${relTime(fetchedAt)}</span><span>Dot colour = sea-level pressure (blue high, red low). Tap a city for its forecast.</span>`;
 
   // Map markers

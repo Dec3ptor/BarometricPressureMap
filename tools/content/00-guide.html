@@ -1,0 +1,47 @@
+<!-- {
+  "slug": "guide",
+  "title": "Barometric pressure guide",
+  "short": "Guide",
+  "h1": "Barometric pressure guide",
+  "lead": "Practical explanations of air pressure, weather maps and the values shown on BaroCast, with worked examples and reference tables.",
+  "description": "A practical guide to barometric pressure: what the numbers mean, reading pressure trends and isobar maps, sea-level vs station pressure, air density, humidity and units.",
+  "updated": "2026-11-15",
+  "order": 0
+} -->
+<p>A barometer is one of the most useful weather instruments you can own, and the pressure readings on BaroCast are the same quantity, taken from weather models. These guides explain what the readings mean and how to use them: how pressure relates to the weather, how to read the trend, how weather maps are drawn, and how pressure, temperature and humidity together set the density of the air.</p>
+
+<h2 id="articles">Guides</h2>
+{{GUIDE_LIST}}
+
+<!--ad-->
+
+<h2 id="bands">Quick reference: pressure bands</h2>
+<p>These bands apply to sea-level pressure, the value used on weather maps and in forecasts. The weather in any band depends mostly on whether pressure is rising or falling.</p>
+<table class="ref-table">
+  <thead><tr><th>Band</th><th>Sea-level pressure</th><th>Typical weather</th></tr></thead>
+  <tbody>
+    <tr><td>Very high</td><td class="num">1033 hPa and above</td><td>Strong anticyclone: dry and settled; frost or fog on clear, calm nights in winter</td></tr>
+    <tr><td>High</td><td class="num">1023 – 1033 hPa</td><td>Anticyclonic: usually settled with light winds</td></tr>
+    <tr><td>Normal</td><td class="num">1009 – 1023 hPa</td><td>Typical range; watch the trend</td></tr>
+    <tr><td>Low</td><td class="num">995 – 1009 hPa</td><td>Cyclonic: cloud, wind and rain more likely</td></tr>
+    <tr><td>Very low</td><td class="num">980 – 995 hPa</td><td>Deep depression: usually wet and windy</td></tr>
+    <tr><td>Stormy</td><td class="num">below 980 hPa</td><td>Severe storm or tropical cyclone</td></tr>
+  </tbody>
+</table>
+
+<h2 id="trend-terms">Quick reference: three-hour trend</h2>
+<p>Weather services describe the change over the last three hours with these terms. See <a href="/guide/reading-pressure-trends/">reading pressure trends</a> for what each usually means.</p>
+<table class="ref-table">
+  <thead><tr><th>Term</th><th>Change in 3 hours</th><th>inHg</th></tr></thead>
+  <tbody>
+    <tr><td>Steady</td><td class="num">less than 0.1 hPa</td><td class="num">&lt; 0.003</td></tr>
+    <tr><td>Rising or falling slowly</td><td class="num">0.1 – 1.5 hPa</td><td class="num">0.003 – 0.044</td></tr>
+    <tr><td>Rising or falling</td><td class="num">1.6 – 3.5 hPa</td><td class="num">0.047 – 0.103</td></tr>
+    <tr><td>Rising or falling quickly</td><td class="num">3.6 – 6.0 hPa</td><td class="num">0.106 – 0.177</td></tr>
+    <tr><td>Rising or falling very rapidly</td><td class="num">more than 6.0 hPa</td><td class="num">&gt; 0.177</td></tr>
+  </tbody>
+</table>
+<p class="muted small">BaroCast's values come from weather models, which are smoother than a real barometer, so the app treats a change of less than 0.5 hPa in three hours as steady.</p>
+
+<h2 id="about-data">About the data</h2>
+<p>BaroCast's forecasts and recent history come from <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, which combines output from national weather-service models such as ECMWF, NOAA GFS, DWD ICON and Météo-France. The values are model data for the point you choose, not readings from a single weather station, so they can differ slightly from a nearby airport report. More about the sources and calculations is on the <a href="/about/">about page</a>.</p>

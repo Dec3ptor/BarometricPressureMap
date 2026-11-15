@@ -35,13 +35,15 @@ GitHub Pages.
   days, anywhere from 1940 to 15 days ahead. Download a PDF with a summary,
   charts, a day-by-day table, hourly values, your notes and a data
   disclaimer, or a CSV of the hourly values.
-- **Learn**: a practical guide to reading pressure, plus a unit converter.
+- **Guide** (`/guide/`): plain-HTML articles on reading pressure, trends,
+  maps, sea-level vs station pressure, air density, humidity, the Zambretti
+  forecaster and units (with a converter), plus a glossary and an about page.
 - Units: hPa/mb, inHg, mmHg, kPa, psi and atm; °C/°F; km/h, mph, m/s, knots.
 - Favourites, recent places, light/dark theme, installable PWA with offline
   shell, and shareable links.
 - Layouts that make use of large screens: a two-column place dashboard
   with a sticky map, a home page with a map preview and world snapshot,
-  and a quick-reference column on the Learn page.
+  and a guide column on the guide pages.
 
 ## Data sources
 
@@ -73,9 +75,13 @@ Where the spaces are:
 | Screen | Spaces |
 | --- | --- |
 | PC, 1280 px and wider | A 160×600 rail fixed to the right of the page, and a second rail on the left from 1600 px. They become 300×600 from 2200 px. Content moves over so nothing sits under them. |
-| PC side columns | 300×250 boxes under the place page map, below the Explore links on Home, and in the Learn page's reference column |
+| PC side columns | 300×250 boxes under the place page map, below the Explore links on Home, and in the guide pages' side column |
 | All screens | A banner (728×90 on wide screens, 320×100 on phones) between sections. Phones get at most two per page. |
-| End of pages | A full-width Multiplex unit at the end of the Home, place, World and Learn pages |
+| End of pages | A full-width Multiplex unit at the end of the Home, place, World and guide pages |
+
+Ads only appear next to content: the side rails and in-page spaces load once
+a view has drawn its content (`ready()` in `js/main.js`), never on loading or
+error screens, and the Reports form has none. Empty spaces show no label.
 
 To go live with AdSense:
 
@@ -90,6 +96,16 @@ To go live with AdSense:
    with the line AdSense gives you.
 4. For visitors in the EEA, UK and Switzerland, AdSense requires a consent
    message. Turn on Google's consent management in your AdSense account.
+
+## Guide pages
+
+The guide and about pages are static HTML so search engines and AdSense can
+read them without running JavaScript. Edit the sources in `tools/content/`
+and rebuild them (and `sitemap.xml`) with:
+
+```sh
+node tools/build-pages.mjs
+```
 
 ## Hosting on GitHub Pages
 

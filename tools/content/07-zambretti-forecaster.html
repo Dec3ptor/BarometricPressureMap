@@ -1,0 +1,92 @@
+<!-- {
+  "slug": "guide/zambretti-forecaster",
+  "title": "The Zambretti forecaster",
+  "short": "Zambretti forecaster",
+  "h1": "The Zambretti forecaster",
+  "lead": "A 1915 pocket device that turns pressure and its trend into a short forecast: how it works, full lookup tables, and its limits.",
+  "description": "How the Zambretti barometer forecaster works, with the simplified formulas, complete lookup tables for rising, steady and falling pressure, a worked example and its limitations.",
+  "updated": "2026-11-15",
+  "order": 7
+} -->
+<h2 id="history">History</h2>
+<p>Negretti &amp; Zambra, the London scientific instrument makers, introduced the Zambretti Forecaster in 1915. It was a circular slide calculator: you set the barometer reading adjusted to sea level, whether pressure was rising, steady or falling, the wind direction and the season, and a window showed one of 26 forecasts lettered A to Z, from "Settled fine" to "Stormy, much rain". Many home weather stations still use versions of it.</p>
+
+<h2 id="method">The simplified method</h2>
+<p>The version in common use today, and the one BaroCast uses, leaves out wind direction and season. It works out a forecast number Z from the sea-level pressure P in hPa, using a different formula for each trend:</p>
+<table class="ref-table">
+  <thead><tr><th>Trend over 3 hours</th><th>Formula</th><th>Range of Z</th></tr></thead>
+  <tbody>
+    <tr><td>Falling (by 1.6 hPa or more)</td><td class="num">Z = 127 − 0.12 × P</td><td class="num">1 – 9</td></tr>
+    <tr><td>Steady</td><td class="num">Z = 144 − 0.13 × P</td><td class="num">10 – 19</td></tr>
+    <tr><td>Rising (by 1.6 hPa or more)</td><td class="num">Z = 185 − 0.16 × P</td><td class="num">20 – 32</td></tr>
+  </tbody>
+</table>
+<p>Z is rounded to the nearest whole number and kept within its range, then looked up in the tables below.</p>
+
+<h2 id="example">Worked example</h2>
+<p>Sea-level pressure is 1008 hPa and has fallen 2.5 hPa in the last three hours. Pressure is falling, so Z = 127 − 0.12 × 1008 = 6.04, which rounds to 6: <strong>"Unsettled, rain later"</strong>.</p>
+<p>If the same 1008 hPa were rising, Z = 185 − 0.16 × 1008 = 23.7, which rounds to 24: <strong>"Fairly fine, possibly showers early"</strong>. The same pressure gives quite different outlooks depending on the trend.</p>
+
+<!--ad-->
+
+<h2 id="falling">Falling pressure</h2>
+<table class="ref-table">
+  <thead><tr><th>Sea-level pressure</th><th>Z</th><th>Forecast</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1046 hPa and above</td><td class="num">1</td><td>Settled fine</td></tr>
+    <tr><td class="num">1038 – 1045 hPa</td><td class="num">2</td><td>Fine weather</td></tr>
+    <tr><td class="num">1030 – 1037 hPa</td><td class="num">3</td><td>Fine, becoming less settled</td></tr>
+    <tr><td class="num">1021 – 1029 hPa</td><td class="num">4</td><td>Fairly fine, showery later</td></tr>
+    <tr><td class="num">1013 – 1020 hPa</td><td class="num">5</td><td>Showery, becoming more unsettled</td></tr>
+    <tr><td class="num">1005 – 1012 hPa</td><td class="num">6</td><td>Unsettled, rain later</td></tr>
+    <tr><td class="num">996 – 1004 hPa</td><td class="num">7</td><td>Rain at times, worse later</td></tr>
+    <tr><td class="num">988 – 995 hPa</td><td class="num">8</td><td>Rain at times, becoming very unsettled</td></tr>
+    <tr><td class="num">below 988 hPa</td><td class="num">9</td><td>Very unsettled, rain</td></tr>
+  </tbody>
+</table>
+
+<h2 id="steady">Steady pressure</h2>
+<table class="ref-table">
+  <thead><tr><th>Sea-level pressure</th><th>Z</th><th>Forecast</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1027 hPa and above</td><td class="num">10</td><td>Settled fine</td></tr>
+    <tr><td class="num">1020 – 1026 hPa</td><td class="num">11</td><td>Fine weather</td></tr>
+    <tr><td class="num">1012 – 1019 hPa</td><td class="num">12</td><td>Fine, possibly showers</td></tr>
+    <tr><td class="num">1004 – 1011 hPa</td><td class="num">13</td><td>Fairly fine, showers likely</td></tr>
+    <tr><td class="num">997 – 1003 hPa</td><td class="num">14</td><td>Showery, bright intervals</td></tr>
+    <tr><td class="num">989 – 996 hPa</td><td class="num">15</td><td>Changeable, some rain</td></tr>
+    <tr><td class="num">981 – 988 hPa</td><td class="num">16</td><td>Unsettled, rain at times</td></tr>
+    <tr><td class="num">974 – 980 hPa</td><td class="num">17</td><td>Rain at frequent intervals</td></tr>
+    <tr><td class="num">966 – 973 hPa</td><td class="num">18</td><td>Very unsettled, rain</td></tr>
+    <tr><td class="num">below 966 hPa</td><td class="num">19</td><td>Stormy, much rain</td></tr>
+  </tbody>
+</table>
+
+<h2 id="rising">Rising pressure</h2>
+<table class="ref-table">
+  <thead><tr><th>Sea-level pressure</th><th>Z</th><th>Forecast</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1029 hPa and above</td><td class="num">20</td><td>Settled fine</td></tr>
+    <tr><td class="num">1022 – 1028 hPa</td><td class="num">21</td><td>Fine weather</td></tr>
+    <tr><td class="num">1016 – 1021 hPa</td><td class="num">22</td><td>Becoming fine</td></tr>
+    <tr><td class="num">1010 – 1015 hPa</td><td class="num">23</td><td>Fairly fine, improving</td></tr>
+    <tr><td class="num">1004 – 1009 hPa</td><td class="num">24</td><td>Fairly fine, possibly showers early</td></tr>
+    <tr><td class="num">997 – 1003 hPa</td><td class="num">25</td><td>Showery early, improving</td></tr>
+    <tr><td class="num">991 – 996 hPa</td><td class="num">26</td><td>Changeable, mending</td></tr>
+    <tr><td class="num">985 – 990 hPa</td><td class="num">27</td><td>Rather unsettled, clearing later</td></tr>
+    <tr><td class="num">979 – 984 hPa</td><td class="num">28</td><td>Unsettled, probably improving</td></tr>
+    <tr><td class="num">972 – 978 hPa</td><td class="num">29</td><td>Unsettled, short fine intervals</td></tr>
+    <tr><td class="num">966 – 971 hPa</td><td class="num">30</td><td>Very unsettled, finer at times</td></tr>
+    <tr><td class="num">960 – 965 hPa</td><td class="num">31</td><td>Stormy, possibly improving</td></tr>
+    <tr><td class="num">below 960 hPa</td><td class="num">32</td><td>Stormy, much rain</td></tr>
+  </tbody>
+</table>
+
+<h2 id="limits">Limitations</h2>
+<ul>
+  <li>It was devised for the British Isles, where weather comes mostly from the west on a stream of Atlantic lows. It works best in similar mid-latitude climates and says little in the tropics, where pressure changes are small.</li>
+  <li>The simplified version leaves out wind direction and season, which the original used to refine the result.</li>
+  <li>It looks only at local pressure, so it can't see a system that hasn't started to affect the barometer yet.</li>
+  <li>It applies to roughly the next 12 hours. For anything longer, the model forecast on the place page is far more reliable.</li>
+</ul>
+<p>Its value is that it needs nothing but a barometer, which makes it handy at sea, in the hills or anywhere without a forecast.</p>

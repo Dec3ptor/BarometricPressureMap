@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/app.css">
   <script>
+    document.documentElement.classList.add('js');
     // Apply the saved theme before first paint to avoid a flash.
     try {
       var s = JSON.parse(localStorage.getItem('bpm:settings') || '{}');
@@ -48,7 +49,7 @@
       <a href="#/" data-nav="home">Home</a>
       <a href="#/world" data-nav="world">World</a>
       <a href="#/report" data-nav="report">Reports</a>
-      <a href="#/learn" data-nav="learn">Learn</a>
+      <a href="guide/">Guide</a>
     </nav>
     <div class="topbar-actions">
       <button class="icon-btn search-trigger" type="button" data-action="search" aria-label="Search for a place">
@@ -63,7 +64,33 @@
   </header>
 
   <aside class="ad-side ad-side-left" aria-label="Advertisement"></aside>
-  <main id="main" tabindex="-1"></main>
+  <main id="main" tabindex="-1">
+    <section class="site-intro" id="home-static" aria-labelledby="intro-title">
+      <div class="prose">
+        <h2 id="intro-title">About BaroCast</h2>
+        <p>BaroCast shows barometric pressure for any place in the world: the current sea-level and station pressure, the last 14 days and a 16-day forecast, with the three-hour trend, isobar maps, alerts for sharp pressure changes, and values worked out from pressure, temperature and humidity such as air density, density altitude and cloud base. You can also export the hourly conditions for a place over a chosen day or time window as a PDF or CSV, for example to record the weather during an environmental monitoring round.</p>
+        <h3>Using it</h3>
+        <ol>
+          <li><strong>Find a place.</strong> Search for a city or town, enter coordinates, or use your current location.</li>
+          <li><strong>Read the trend first.</strong> A steady fall of a few hectopascals over three hours usually means cloud, wind or rain on the way; a rise usually means clearing. The trend tells you more than the number.</li>
+          <li><strong>Look ahead.</strong> The chart and day-by-day table show the coming week, and alerts flag sharp falls or rises in the next 48 hours.</li>
+        </ol>
+        <h3>Guides</h3>
+        <ul>
+          <li><a href="guide/what-is-barometric-pressure/">What barometric pressure is</a>: the standard atmosphere, how pressure falls with height, normal ranges and records.</li>
+          <li><a href="guide/reading-pressure-trends/">How to read a pressure trend</a>: tendency terms, what a passing front looks like, WMO codes and the daily pressure tide.</li>
+          <li><a href="guide/sea-level-and-station-pressure/">Sea-level pressure, station pressure, QNH and QFE</a>, and how to set a home barometer.</li>
+          <li><a href="guide/pressure-maps-and-isobars/">How to read a pressure map</a>: isobars, highs and lows, and estimating wind from isobar spacing.</li>
+          <li><a href="guide/air-density-and-density-altitude/">Air density, density altitude and boiling point</a>, with worked examples.</li>
+          <li><a href="guide/humidity-and-dew-point/">Humidity, dew point and cloud base</a>: comfort, fog, frost and Espy's rule.</li>
+          <li><a href="guide/zambretti-forecaster/">The Zambretti forecaster</a>, with full lookup tables.</li>
+          <li><a href="guide/pressure-units/">Pressure units and converter</a>, and the <a href="guide/glossary/">glossary</a>.</li>
+        </ul>
+        <h3>Where the data comes from</h3>
+        <p>Forecasts and recent history come from <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, which combines national weather-service models such as ECMWF, NOAA GFS, DWD ICON and Météo-France and picks the best one for each location. The values are model data for the point you choose, not readings from a single station, so they can differ slightly from a nearby airport report. More on the sources and calculations is on the <a href="about/">about page</a>.</p>
+      </div>
+    </section>
+  </main>
   <aside class="ad-side ad-side-right" aria-label="Advertisement"></aside>
 
   <nav class="tabbar" aria-label="Main">
@@ -83,9 +110,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
       <span>Reports</span>
     </a>
-    <a href="#/learn" data-nav="learn">
+    <a href="guide/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>
-      <span>Learn</span>
+      <span>Guide</span>
     </a>
   </nav>
 

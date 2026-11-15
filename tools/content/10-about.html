@@ -1,0 +1,45 @@
+<!-- {
+  "slug": "about",
+  "title": "About BaroCast",
+  "short": "About",
+  "h1": "About BaroCast",
+  "lead": "What the site does, where its data comes from, how the values are calculated, and how to get in touch.",
+  "description": "About BaroCast: a free barometric pressure site with history, forecasts, isobar maps and conditions reports. Data sources, calculation methods, accuracy and contact details.",
+  "updated": "2026-11-15",
+  "order": 100
+} -->
+<h2 id="what">What BaroCast does</h2>
+<p>BaroCast shows barometric pressure, and the weather that goes with it, for any place in the world. It is free to use, needs no account, and works on phones, tablets and computers. You can install it to your home screen like an app.</p>
+<ul>
+  <li><strong>Place pages</strong> show the current sea-level and station pressure, the three-hour trend and its WMO tendency code, a chart of the last 14 days and the next 16, an hourly strip, a day-by-day table, alerts for sharp changes, and values derived from pressure, temperature and humidity such as air density, density altitude and cloud base.</li>
+  <li><strong>Pressure maps</strong> show isobars, highs and lows around each place and across the world.</li>
+  <li><strong>World rankings</strong> list the places with the highest, lowest and fastest-changing pressure right now.</li>
+  <li><strong>Conditions reports</strong> export the hourly weather for a place over a chosen day, date range or time window as a PDF or CSV. They are designed for recording conditions during fieldwork such as environmental monitoring rounds.</li>
+  <li><strong>The <a href="/guide/">guide</a></strong> explains the readings and the science behind them.</li>
+</ul>
+
+<h2 id="data">Where the data comes from</h2>
+<p>Forecasts and recent history come from <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, an open weather service that combines output from national weather-service models including ECMWF (Europe), NOAA GFS and HRRR (United States), DWD ICON (Germany), Météo-France and JMA (Japan), picking the best available model for each location. Data older than about two weeks comes from Open-Meteo's historical archive, which is based mainly on the ECMWF ERA5 reanalysis. Weather data is used under the CC BY 4.0 licence.</p>
+<p>Place search uses Open-Meteo's geocoding service, which is based on GeoNames. "Use my location" asks your browser for your position, and <a href="https://www.bigdatacloud.com/" rel="noopener">BigDataCloud</a> turns the coordinates into a place name. Map tiles are from Esri, with data from HERE, Garmin and OpenStreetMap contributors.</p>
+
+<!--ad-->
+
+<h2 id="methods">How the values are calculated</h2>
+<ul>
+  <li><strong>Trends</strong> are the change over the last three hours, interpolated from hourly values. Tendency terms follow those used in marine forecasts; the WMO tendency code follows WMO code table 0200.</li>
+  <li><strong>Tide-adjusted change</strong> removes the semidiurnal atmospheric tide, modelled as 1.16 · cos³(latitude) hPa peaking at 10:00 and 22:00 local solar time.</li>
+  <li><strong>Air density</strong> uses the partial pressures of dry air and water vapour; <strong>density altitude</strong> and <strong>pressure altitude</strong> use the International Standard Atmosphere.</li>
+  <li><strong>Vapour pressure</strong> uses Bolton's (1980) formula; the <strong>boiling point</strong> of water uses the Antoine equation; <strong>cloud base</strong> uses Espy's rule of 125 m per °C of dew-point spread.</li>
+  <li><strong>Isobars</strong> on the maps are drawn by interpolating a grid of model points and tracing contours at round values.</li>
+</ul>
+<p>Each formula is explained, with worked examples, in the relevant guide.</p>
+
+<h2 id="accuracy">Accuracy and limits</h2>
+<p>The values are model data for the point you choose, not readings from a weather station. Models represent terrain and coastlines on a grid, so in mountains or near the coast they can differ from a nearby station, and the station pressure applies at the model's ground height, which is shown on each place page. "History" is the model's analysis of past weather, which is close to, but not the same as, what instruments recorded.</p>
+<p>BaroCast is for general information. For aviation, marine navigation or any decision affecting safety, use the official forecasts and observations from your national weather service.</p>
+
+<h2 id="privacy">Privacy and advertising</h2>
+<p>There are no accounts and no analytics of our own. Settings, favourite places and report details are stored only in your browser. The site is free and supported by Google ads, which may use cookies; the <a href="/privacy.html">privacy policy</a> has the details and explains how to opt out of personalised ads.</p>
+
+<h2 id="contact">Contact</h2>
+<p>To report a problem, suggest a feature or ask a question, open an issue on the project's <a href="https://github.com/Dec3ptor/BarometricPressureMap/issues" rel="noopener">GitHub page</a>. The site's source code is published there too.</p>
